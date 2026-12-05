@@ -147,7 +147,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .marquee ul{display:flex;align-items:center;flex:none}
 .marquee li{display:flex;align-items:center;justify-content:center;height:clamp(56px,6vw,80px);margin-inline:clamp(28px,4vw,64px)}
 .marquee img{height:100%;width:auto;max-width:clamp(120px,14vw,200px);object-fit:contain}
-:root[data-theme="dark"] .marquee img{filter:grayscale(1) invert(1)}
+:root[data-theme="dark"] .marquee li{background:#FFFFFF;border-radius:6px;padding:10px 18px;box-sizing:content-box} /* dark theme: logos keep their colours on a white tile */
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* Work grid */
