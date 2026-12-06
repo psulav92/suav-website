@@ -67,6 +67,10 @@ window.SUAV = {
     Audio: keep the sound track in the file. Previews use it when the browser allows, full screen always can.
   */
   projects: [
+    { src: "assets/video/xtreme-1.mp4", t: 12 },
+    { src: "assets/video/rupakot-1.mp4", t: 9 },
+    { src: "assets/video/xtreme-2.mp4", t: 5 },
+    { src: "assets/video/rupakot-2.mp4", t: 30 },
     { src: "assets/video/triumph-showroom.mp4", t: 16 },
     { src: "assets/video/honda-dashain-offer.mp4", t: 3 },
     { src: "assets/video/bajaj-avenger.mp4", t: 16 },
@@ -103,13 +107,6 @@ window.SUAV = {
   aboutPanels: [
     { src: "assets/video/rupakot-1.mp4", t: 9 },
     { src: "assets/video/xtreme-1.mp4",  t: 12 },
-    { src: "assets/video/rupakot-2.mp4", t: 30 }
-  ],
-  // Portfolio page, top: four videos.
-  portfolioPanels: [
-    { src: "assets/video/xtreme-1.mp4",  t: 12 },
-    { src: "assets/video/rupakot-1.mp4", t: 9 },
-    { src: "assets/video/xtreme-2.mp4",  t: 5 },
     { src: "assets/video/rupakot-2.mp4", t: 30 }
   ]
 };
