@@ -247,6 +247,40 @@
     Bento.sync();
   }
 
+  /* ---------- Expanding video panels (About and Portfolio tops) ----------
+     Hover, focus or tap a panel and it widens while the others narrow. All play silently while on screen;
+     clicking the open panel (or pressing Enter) plays it full screen with sound. */
+  document.querySelectorAll("[data-panels]").forEach(function (box) {
+    var list = box.dataset.panels === "about" ? D.aboutPanels : D.portfolioPanels;
+    if (!list || !list.length) { box.hidden = true; return; }
+    var items = list.map(function (p) { return { src: p.src, client: "" }; }), active = Math.min(parseInt(box.dataset.active || "0", 10), list.length - 1);
+    box.innerHTML = list.map(function (p, i) {
+      return '<button class="panel" type="button" data-i="' + i + '" aria-label="Video ' + (i + 1) + ' of ' + list.length + ', open full screen">' +
+        '<video muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true" src="' + esc(p.src) + "#t=" + (p.t || 0) + '"></video>' +
+        '<span class="panel-ico">' + I_EXP + "</span></button>";
+    }).join("");
+    var panels = [].slice.call(box.querySelectorAll(".panel"));
+    var setActive = function (i) { active = i; panels.forEach(function (el, k) { el.classList.toggle("on", k === i); }); };
+    setActive(active);
+    var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { Bento.cells.forEach(function (c) { if (c.el === e.target) c.visible = e.isIntersecting; }); }); Bento.sync();
+    }, { threshold: 0.2 }) : null;
+    panels.forEach(function (el, i) {
+      Bento.cells.push({ el: el, v: el.querySelector("video"), visible: !io }); if (io) io.observe(el);
+      el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") setActive(i); });
+      var touched = false;
+      el.addEventListener("pointerdown", function (e) { touched = e.pointerType !== "mouse"; });
+      el.addEventListener("keyup", function () { touched = false; });
+      el.addEventListener("focus", function () { if (!touched) setActive(i); }); // keyboard focus expands; a tap is handled on click
+      el.addEventListener("click", function () {
+        if (touched && active !== i) { setActive(i); return; } // first tap on a touchscreen expands, the next opens full screen
+        Lightbox.open(items, i, el);
+      });
+    });
+    Bento.sync();
+  });
+  if (!window.__panelsWired) { window.__panelsWired = true; document.addEventListener("visibilitychange", function () { Bento.sync(); }); reduce.addEventListener("change", function () { Bento.sync(); }); }
+
   /* ---------- Landing hero: 3D SUAV wordmark with videos orbiting it ---------- */
   var stage = $("#stage");
   if (stage) {

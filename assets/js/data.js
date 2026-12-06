@@ -96,5 +96,20 @@ window.SUAV = {
     { src: "assets/video/bajaj-chetak.mp4",          t: 16, ring: 0, a: 90 },
     { src: "assets/video/triumph-episode-4.mp4",     t: 17, ring: 0, a: 180 },
     { src: "assets/video/suav-digital.mp4",          t: 14, ring: 0, a: 270 }
+  ],
+
+  // Expanding video panels: hover (or tap) a video and it grows while the others narrow. Click opens it full screen with sound.
+  // About page, top: three videos.
+  aboutPanels: [
+    { src: "assets/video/rupakot-1.mp4", t: 9 },
+    { src: "assets/video/xtreme-1.mp4",  t: 12 },
+    { src: "assets/video/rupakot-2.mp4", t: 30 }
+  ],
+  // Portfolio page, top: four videos.
+  portfolioPanels: [
+    { src: "assets/video/xtreme-1.mp4",  t: 12 },
+    { src: "assets/video/rupakot-1.mp4", t: 9 },
+    { src: "assets/video/xtreme-2.mp4",  t: 5 },
+    { src: "assets/video/rupakot-2.mp4", t: 30 }
   ]
 };
